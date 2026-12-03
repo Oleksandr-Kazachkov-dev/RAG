@@ -22,7 +22,16 @@ Good starting points in the code are the [document API](src/rag/presentation/con
 
 ## API and local services
 
-The API listens on port 3000 and exposes Swagger at `/api` outside production. [Docker Compose](docker-compose.yml) describes PostgreSQL, Qdrant, MinIO, Ollama, and Neo4j. The compose file references a local `init-db.sql` that is absent from this repository. When setting up a clean local environment, remove that mount from your local Compose copy and apply the checked-in [Prisma migrations](prisma/migrations) with `npm run prisma:deploy` against your PostgreSQL instance. Give Ollama time to download the models configured by the initialization service.
+From a fresh clone with Docker and Docker Compose v2 installed, run:
+
+```bash
+docker compose up --build -d
+docker compose logs -f ollama-init api
+```
+
+On the first run, Ollama needs network access and enough disk space for the configured chat, embedding, and vision models. Compose waits for the model downloads and PostgreSQL readiness. The API container applies the [Prisma migrations](prisma/migrations) before starting NestJS.
+
+The local API is available at `http://localhost:3000` and Swagger at `http://localhost:3000/api`. Compose publishes ports on loopback and allows requests from the companion Vite frontend on port 5173. This configuration is for local evaluation with synthetic documents.
 
 | Method | Path | Purpose |
 | --- | --- | --- |

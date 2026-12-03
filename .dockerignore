@@ -2,3 +2,7 @@ node_modules
 dist
 .git
 .env
+.cursor
+memoryBank
+Code review.zip
+repomix-output.xml

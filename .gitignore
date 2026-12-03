@@ -1,4 +1,9 @@
-node_modules
+node_modules/
 .env
-dist
-.cursor
+dist/
+.cursor/
+memoryBank/
+.DS_Store
+*.code-workspace
+/Code review.zip
+/repomix-output.xml
